@@ -27,7 +27,7 @@ function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-24 md:py-32 scroll-mt-28"
+      className="py-20 md:py-28 scroll-mt-28"
     >
       <div className="max-w-wide mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
@@ -118,16 +118,27 @@ function Projects() {
           >
             <GlassCard
               glow
-              className="p-8 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8"
+              className="relative overflow-hidden p-8 sm:p-10 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 transition-all duration-300 hover:border-border-strong"
             >
-              <div className="flex items-start gap-4 max-w-xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_70%_70%_at_80%_50%,black,transparent)]"
+              />
+
+              <div className="relative flex items-start gap-4 max-w-xl">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-elevated border border-border text-accent">
                   <FolderGit2 size={22} strokeWidth={1.85} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent mb-1.5">
-                    Currently in development
-                  </p>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent mb-3">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full bg-accent ${
+                        shouldReduceMotion ? '' : 'animate-glowPulse'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    In development
+                  </span>
                   <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight">
                     Live case studies are on the way
                   </h3>
@@ -143,7 +154,7 @@ function Projects() {
                   target="_blank"
                   rel="noreferrer noopener"
                   data-cursor-hover
-                  className="group inline-flex items-center justify-center gap-2.5 shrink-0 rounded-full border border-border-strong bg-elevated px-5 py-3 font-mono text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="relative group inline-flex items-center justify-center gap-2.5 shrink-0 rounded-full border border-border-strong bg-elevated px-5 py-3 font-mono text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   <Github size={16} strokeWidth={2} aria-hidden="true" />
                   Follow on GitHub

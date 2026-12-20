@@ -7,6 +7,14 @@ import Contact from "../components/Contact/Contact.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import CustomCursor from "../components/ui/CustomCursor.jsx";
 
+function SectionRule() {
+  return (
+    <div className="max-w-wide mx-auto px-6" aria-hidden="true">
+      <div className="section-divider" />
+    </div>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -23,9 +31,13 @@ function Home() {
 
       <main>
         <Hero />
+        <SectionRule />
         <About />
+        <SectionRule />
         <Skills />
+        <SectionRule />
         <Projects />
+        <SectionRule />
         <Contact />
       </main>
 

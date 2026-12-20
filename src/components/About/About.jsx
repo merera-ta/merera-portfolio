@@ -39,7 +39,7 @@ function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative py-24 md:py-32 scroll-mt-28"
+      className="relative py-20 md:py-28 scroll-mt-28"
     >
       <div className="max-w-wide mx-auto px-6">
         {/* Section Eyebrow */}
@@ -94,13 +94,13 @@ function About() {
             >
               <GlassCard
                 glow
-                className="group h-full p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors duration-300 hover:border-border-strong"
+                className="group h-full p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted/80">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted/85 transition-colors duration-200 group-hover:text-ink">
                     {label}
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-elevated border border-border text-accent transition-colors duration-200 group-hover:border-accent/40 group-hover:bg-accent/10">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-elevated border border-border text-accent transition-all duration-200 group-hover:border-accent/45 group-hover:bg-accent/10">
                     <Icon size={15} strokeWidth={2} aria-hidden="true" />
                   </span>
                 </div>

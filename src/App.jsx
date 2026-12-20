@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import Home from "./pages/Home.jsx";
 import { siteConfig } from "./data/siteConfig.js";
 
@@ -9,10 +10,12 @@ function App() {
   }, []);
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="*" element={<Home />} />
-    </Routes>
+    <MotionConfig reducedMotion="user">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </MotionConfig>
   );
 }
 

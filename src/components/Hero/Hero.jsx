@@ -9,14 +9,14 @@ import GradientMesh from "../Background/GradientMesh.jsx";
 import { siteConfig } from "../../data/siteConfig.js";
 
 const STAGE = {
-  meta: 0.12,
-  nameLine1: 0.24,
-  nameLine2: 0.36,
-  portrait: 0.45,
-  support: 0.7,
-  actions: 0.85,
-  terminal: 0.98,
-  scroll: 1.25,
+  meta: 0.1,
+  nameLine1: 0.2,
+  nameLine2: 0.32,
+  portrait: 0.4,
+  support: 0.6,
+  actions: 0.74,
+  terminal: 0.88,
+  scroll: 1.15,
 };
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -26,9 +26,9 @@ function FadeUp({ children, delay = 0, className = "" }) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, delay, ease: EASE }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -42,9 +42,9 @@ function RevealLine({ children, delay = 0, className = "" }) {
   return (
     <span className="block overflow-hidden pb-[0.06em]">
       <motion.span
-        initial={shouldReduceMotion ? false : { y: "108%" }}
+        initial={shouldReduceMotion ? false : { y: "106%" }}
         animate={{ y: "0%" }}
-        transition={{ duration: 0.85, delay, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 0.8, delay, ease: [0.65, 0, 0.35, 1] }}
         className={`block ${className}`}
       >
         {children}
@@ -60,12 +60,12 @@ function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-16 sm:pt-32 md:pt-36 lg:pb-20"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-24 pb-12 sm:pt-28 md:pt-32 lg:pb-16"
     >
       <GradientMesh />
 
       <div className="relative mx-auto w-full max-w-wide px-6">
-        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.28fr)] lg:gap-16">
           {/* Portrait */}
           <div className="relative order-2 md:order-1">
             <PhotoFrame revealDelay={STAGE.portrait} />
@@ -73,9 +73,9 @@ function Hero() {
 
           {/* Copy & Actions */}
           <div className="order-1 md:order-2">
-            {/* Editorial Metadata Eyebrow */}
-            <FadeUp delay={STAGE.meta} className="mb-5">
-              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            {/* Editorial Metadata Eyebrow — Instant 3-Second Role Clarity */}
+            <FadeUp delay={STAGE.meta} className="mb-4">
+              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-border bg-elevated/70 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-muted backdrop-blur-sm">
                 <span className="inline-flex items-center gap-2 text-accent">
                   <span
                     className={`h-1.5 w-1.5 rounded-full bg-accent ${
@@ -92,42 +92,42 @@ function Hero() {
               </p>
             </FadeUp>
 
-            {/* Name & Headline */}
+            {/* Name & Display Headline */}
             <h1
               id="hero-title"
-              className="font-display font-semibold leading-[1.03] tracking-tight text-ink"
+              className="font-display font-semibold leading-[1.02] tracking-tight text-ink"
             >
               <RevealLine
                 delay={STAGE.nameLine1}
-                className="text-3xl font-medium text-ink/90 sm:text-4xl lg:text-5xl"
+                className="text-2xl font-medium text-ink/85 sm:text-3xl lg:text-4xl"
               >
                 Hello, I&rsquo;m
               </RevealLine>
 
               <RevealLine
                 delay={STAGE.nameLine2}
-                className="text-[clamp(2.65rem,7.2vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.04em]"
+                className="text-[clamp(2.5rem,6.8vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em]"
               >
                 <span className="text-gradient">{siteConfig.name}</span>
               </RevealLine>
             </h1>
 
-            {/* Supporting Copy */}
+            {/* Tight Supporting Statement */}
             <FadeUp
               delay={STAGE.support}
-              className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+              className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[17px]"
             >
               <p>
                 {siteConfig.department} student at {siteConfig.university}{" "}
-                building full-stack web apps with the MERN stack &mdash;
-                MongoDB, Express, React, and Node.js.
+                engineering full-stack web applications with MongoDB, Express,
+                React, and Node.js.
               </p>
             </FadeUp>
 
-            {/* Actions */}
+            {/* Primary Actions */}
             <FadeUp
               delay={STAGE.actions}
-              className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4"
+              className="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4"
             >
               <Button href="#contact" variant="ink" data-cursor-hover>
                 Get in touch
@@ -164,7 +164,7 @@ function Hero() {
         {/* Single Terminal Instance (shared across breakpoints) */}
         <FadeUp
           delay={STAGE.terminal}
-          className="mx-auto mt-12 w-full max-w-sm md:mx-0 md:mt-10 md:max-w-md lg:max-w-sm"
+          className="mx-auto mt-10 w-full max-w-sm md:mx-0 md:mt-8 md:max-w-md lg:max-w-sm"
         >
           <TerminalWindow />
         </FadeUp>
@@ -181,7 +181,7 @@ function Hero() {
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: STAGE.scroll }}
-        className="mx-auto mt-10 flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent lg:hidden"
+        className="mx-auto mt-8 flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent lg:hidden"
       >
         <span>Scroll</span>
         <ArrowDown size={13} aria-hidden="true" className="animate-bounce" />

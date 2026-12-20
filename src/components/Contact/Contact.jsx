@@ -145,7 +145,7 @@ function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-24 md:py-36 scroll-mt-28"
+      className="py-20 md:py-28 scroll-mt-28"
     >
       <div className="max-w-wide mx-auto px-6">
         <motion.div

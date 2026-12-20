@@ -59,7 +59,7 @@ function GlassCard({ children, className = '', as: Tag = 'div', glow = false, ti
       onMouseLeave={glow || tiltEnabled ? handleMouseLeave : undefined}
       style={tiltEnabled ? { rotateX: springRotateX, rotateY: springRotateY, transformPerspective: 800 } : undefined}
       className={cn(
-        'glass rounded-2xl border border-border shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset]',
+        'glass rounded-2xl border border-border shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset,0_12px_32px_-20px_rgba(0,0,0,0.45)] transition-colors duration-300',
         glow && 'glow-border',
         className
       )}

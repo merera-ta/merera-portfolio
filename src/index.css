@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  /* Deep, layered dark palette — near-black with a faint blue undertone,
-     rather than flat #000, so blur/glow effects have somewhere to live. */
-  --bg: 6 7 11;
-  --bg-elevated: 12 14 20;
-  --surface: 15 17 24;
-  --surface-2: 19 22 30;
-  --border: 27 30 40;
-  --border-strong: 44 49 64;
-  --text: 240 241 245;
-  --text-muted: 152 158 175;
+  /* Deep, layered dark palette — near-black with a cool blue undertone,
+     using tonal luminance shifts (CSS Nectar discipline) instead of flat black. */
+  --bg: 7 8 12;
+  --bg-elevated: 13 16 23;
+  --surface: 16 19 28;
+  --surface-2: 22 26 37;
+  --border: 30 34 46;
+  --border-strong: 50 56 74;
+  --text: 242 243 247;
+  --text-muted: 156 163 181;
 
   /* Two accents only: teal (primary / interactive) and violet (secondary /
      gradient partner). Amber is reserved for tiny "system" details. */
@@ -25,14 +25,14 @@
 }
 
 :root.light {
-  --bg: 247 248 250;
+  --bg: 246 247 250;
   --bg-elevated: 255 255 255;
   --surface: 255 255 255;
-  --surface-2: 247 248 250;
-  --border: 222 226 234;
-  --border-strong: 196 202 214;
-  --text: 15 17 23;
-  --text-muted: 78 86 104;
+  --surface-2: 240 242 247;
+  --border: 220 225 234;
+  --border-strong: 190 198 212;
+  --text: 14 17 24;
+  --text-muted: 71 80 99;
 
   --accent: 13 148 136;
   --accent-dim: 15 118 110;
@@ -117,13 +117,27 @@ html.custom-cursor * {
 }
 
 .glass {
-  background: rgb(var(--surface) / 0.68);
+  background: rgb(var(--surface) / 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
 :root.light .glass {
-  background: rgb(var(--surface) / 0.82);
+  background: rgb(var(--surface) / 0.86);
+  box-shadow: 0 1px 2px rgba(14, 17, 24, 0.04), 0 8px 24px -12px rgba(14, 17, 24, 0.08);
+}
+
+/* Editorial 1px structural divider spanning the content container */
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(var(--border-strong) / 0.75) 15%,
+    rgb(var(--border-strong) / 0.75) 85%,
+    transparent
+  );
 }
 
 /* Gradient text for highlighted keywords — used sparingly (one or two

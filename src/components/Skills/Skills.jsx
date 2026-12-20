@@ -32,7 +32,7 @@ function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative py-24 md:py-32 scroll-mt-28"
+      className="relative py-20 md:py-28 scroll-mt-28"
     >
       <div className="max-w-wide mx-auto px-6">
         {/* Header */}
@@ -78,7 +78,7 @@ function Skills() {
               >
                 <GlassCard
                   glow
-                  className="group h-full p-6 sm:p-7 flex flex-col justify-between gap-8 transition-colors duration-300 hover:border-border-strong"
+                  className="group h-full p-6 sm:p-7 flex flex-col justify-between gap-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong"
                 >
                   {/* Card Top Row */}
                   <div className="flex items-start justify-between gap-4">
@@ -109,10 +109,10 @@ function Skills() {
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="inline-flex items-center gap-2 rounded-lg bg-elevated/85 border border-border px-3.5 py-2 font-mono text-xs sm:text-[13px] font-medium text-ink/85 transition-all duration-200 hover:border-accent/50 hover:text-accent hover:-translate-y-0.5 cursor-default"
+                        className="group/chip inline-flex items-center gap-2 rounded-lg bg-elevated/90 border border-border px-3.5 py-2 font-mono text-xs sm:text-[13px] font-medium text-ink/85 transition-all duration-200 hover:border-accent/55 hover:bg-surface-2 hover:text-accent hover:-translate-y-0.5 cursor-default"
                       >
                         <span
-                          className="h-1.5 w-1.5 rounded-full bg-accent/60"
+                          className="h-1.5 w-1.5 rounded-full bg-accent/50 transition-colors duration-200 group-hover/chip:bg-accent"
                           aria-hidden="true"
                         />
                         {skill}
