@@ -46,7 +46,7 @@ function Skills() {
           <div>
             <div className="flex items-center gap-3 mb-5">
               <span className="font-mono text-xs text-muted/80">02</span>
-              <span className="section-eyebrow">{"// technical stack"}</span>
+              <span className="section-eyebrow">Technical Stack</span>
             </div>
             <h2
               id="skills-heading"

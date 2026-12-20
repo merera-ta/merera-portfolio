@@ -33,7 +33,7 @@ function Journey() {
         >
           <div className="flex items-center gap-3 mb-5">
             <span className="font-mono text-xs text-muted/80">04</span>
-            <span className="section-eyebrow">{"// journey"}</span>
+            <span className="section-eyebrow">Journey</span>
           </div>
           <h2
             id="journey-heading"

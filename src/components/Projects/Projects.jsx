@@ -32,7 +32,7 @@ function Projects() {
       <div className="max-w-wide mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
           <SectionTitle
-            eyebrow="// projects"
+            eyebrow="Projects"
             index="03"
             size="editorial"
             title="Selected work"

@@ -157,7 +157,7 @@ function Contact() {
         >
           <div className="flex items-center gap-3 mb-6">
             <span className="font-mono text-xs text-muted/80">04</span>
-            <span className="section-eyebrow">{"// contact"}</span>
+            <span className="section-eyebrow">Contact</span>
           </div>
           <h2
             id="contact-heading"
@@ -175,8 +175,8 @@ function Contact() {
         <div className="grid md:grid-cols-5 gap-8">
           <AnimatedSection className="md:col-span-2 flex flex-col gap-6">
             <GlassCard glow className="p-6">
-              <p className="font-mono text-xs text-muted mb-4">
-                {"// reach me directly"}
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-4">
+                Direct Email
               </p>
               <div className="flex items-center justify-between gap-3">
                 <a
@@ -212,8 +212,8 @@ function Contact() {
             </GlassCard>
 
             <GlassCard glow className="p-6">
-              <p className="font-mono text-xs text-muted mb-4">
-                {"// find me elsewhere"}
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-4">
+                Social Profiles
               </p>
               <div className="flex flex-wrap gap-3">
                 {socialLinks

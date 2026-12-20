@@ -4,25 +4,25 @@ export const skillCategories = [
   {
     id: 'frontend',
     title: 'Frontend',
-    comment: '// what people see',
+    comment: 'User interfaces & styling',
     skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Responsive Design'],
   },
   {
     id: 'backend',
     title: 'Backend',
-    comment: '// what makes it work',
+    comment: 'APIs & server-side logic',
     skills: ['Node.js', 'Express.js', 'REST APIs'],
   },
   {
     id: 'database',
     title: 'Database',
-    comment: '// where it lives',
+    comment: 'Data modeling & storage',
     skills: ['MongoDB', 'Mongoose'],
   },
   {
     id: 'tools',
     title: 'Tools',
-    comment: '// how it gets built',
+    comment: 'Development & workflow',
     skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'npm'],
   },
 ]

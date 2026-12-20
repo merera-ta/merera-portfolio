@@ -51,7 +51,7 @@ function About() {
           className="flex items-center gap-3 mb-8"
         >
           <span className="font-mono text-xs text-muted/80">01</span>
-          <span className="section-eyebrow">{"// about"}</span>
+          <span className="section-eyebrow">About</span>
         </motion.div>
 
         {/* Editorial Top Row */}

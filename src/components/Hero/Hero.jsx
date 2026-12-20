@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download } from "lucide-react";
 
 import Button from "../ui/Button.jsx";
-import TerminalWindow from "./TerminalWindow.jsx";
 import PhotoFrame from "./PhotoFrame.jsx";
 import ScrollIndicator from "./ScrollIndicator.jsx";
 import GradientMesh from "../Background/GradientMesh.jsx";
@@ -15,8 +14,7 @@ const STAGE = {
   portrait: 0.4,
   support: 0.6,
   actions: 0.74,
-  terminal: 0.88,
-  scroll: 1.15,
+  scroll: 1.0,
 };
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -160,14 +158,6 @@ function Hero() {
             </FadeUp>
           </div>
         </div>
-
-        {/* Single Terminal Instance (shared across breakpoints) */}
-        <FadeUp
-          delay={STAGE.terminal}
-          className="mx-auto mt-10 w-full max-w-sm md:mx-0 md:mt-8 md:max-w-md lg:max-w-sm"
-        >
-          <TerminalWindow />
-        </FadeUp>
       </div>
 
       {/* Desktop Scroll Indicator */}
