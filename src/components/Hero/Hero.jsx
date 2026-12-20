@@ -1,89 +1,50 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download } from "lucide-react";
 
+import Button from "../ui/Button.jsx";
 import TerminalWindow from "./TerminalWindow.jsx";
 import PhotoFrame from "./PhotoFrame.jsx";
 import ScrollIndicator from "./ScrollIndicator.jsx";
 import GradientMesh from "../Background/GradientMesh.jsx";
 import { siteConfig } from "../../data/siteConfig.js";
 
-/* ----------------------------------------
-   Animation configuration
------------------------------------------ */
-
 const STAGE = {
-  meta: 0.15,
-  nameLine1: 0.3,
-  nameLine2: 0.42,
-  portrait: 0.55,
-  support: 0.85,
-  actions: 1.05,
-  terminal: 1.15,
-  scroll: 1.5,
+  meta: 0.12,
+  nameLine1: 0.24,
+  nameLine2: 0.36,
+  portrait: 0.45,
+  support: 0.7,
+  actions: 0.85,
+  terminal: 0.98,
+  scroll: 1.25,
 };
 
 const EASE = [0.22, 1, 0.36, 1];
 
-/* ----------------------------------------
-   Reusable fade-up animation
------------------------------------------ */
-
-function FadeUp({ children, delay = 0, className = "", as = "div" }) {
+function FadeUp({ children, delay = 0, className = "" }) {
   const shouldReduceMotion = useReducedMotion();
 
-  const Component = motion[as] || motion.div;
-
   return (
-    <Component
-      initial={
-        shouldReduceMotion
-          ? false
-          : {
-              opacity: 0,
-              y: 24,
-            }
-      }
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: EASE,
-      }}
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, delay, ease: EASE }}
       className={className}
     >
       {children}
-    </Component>
+    </motion.div>
   );
 }
-
-/* ----------------------------------------
-   Animated text reveal
------------------------------------------ */
 
 function RevealLine({ children, delay = 0, className = "" }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <span className="block overflow-hidden">
+    <span className="block overflow-hidden pb-[0.06em]">
       <motion.span
-        initial={
-          shouldReduceMotion
-            ? false
-            : {
-                y: "110%",
-              }
-        }
-        animate={{
-          y: "0%",
-        }}
-        transition={{
-          duration: 0.9,
-          delay,
-          ease: [0.65, 0, 0.35, 1],
-        }}
+        initial={shouldReduceMotion ? false : { y: "108%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 0.85, delay, ease: [0.65, 0, 0.35, 1] }}
         className={`block ${className}`}
       >
         {children}
@@ -92,220 +53,137 @@ function RevealLine({ children, delay = 0, className = "" }) {
   );
 }
 
-/* ----------------------------------------
-   Hero action link
-   variant: "primary" | "outline" | "text"
------------------------------------------ */
-
-function HeroLink({
-  href,
-  children,
-  variant = "text",
-  icon: Icon,
-  download = false,
-}) {
-  const styles = {
-    primary:
-      "group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 font-mono text-sm font-semibold text-bg transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:shadow-lg hover:shadow-accent/20 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2",
-    outline:
-      "group inline-flex items-center gap-2.5 rounded-full border border-ink/30 px-6 py-3 font-mono text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2",
-    text: "font-mono text-sm text-muted transition-colors duration-200 hover:text-ink focus:outline-none focus:text-ink",
-  };
-
-  return (
-    <a
-      href={href}
-      data-cursor-hover
-      download={download || undefined}
-      className={styles[variant]}
-    >
-      {children}
-
-      {Icon && (
-        <Icon
-          size={16}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      )}
-    </a>
-  );
-}
-
-/* ----------------------------------------
-   Hero component
------------------------------------------ */
-
 function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="
-        relative
-        flex
-        min-h-[90vh]
-        flex-col
-        justify-center
-        overflow-hidden
-        pt-32
-        pb-16
-        md:pt-36
-      "
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-16 sm:pt-32 md:pt-36 lg:pb-20"
     >
-      {/* Background */}
       <GradientMesh />
 
       <div className="relative mx-auto w-full max-w-wide px-6">
-        <div
-          className="
-            grid
-            items-center
-            gap-12
-            md:grid-cols-[1fr_1.35fr]
-            lg:gap-16
-          "
-        >
-          {/* --------------------------------
-              Portrait
-          --------------------------------- */}
-
+        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-16">
+          {/* Portrait */}
           <div className="relative order-2 md:order-1">
             <PhotoFrame revealDelay={STAGE.portrait} />
           </div>
 
-          {/* --------------------------------
-              Hero content
-          --------------------------------- */}
-
+          {/* Copy & Actions */}
           <div className="order-1 md:order-2">
-            {/* Name */}
+            {/* Editorial Metadata Eyebrow */}
+            <FadeUp delay={STAGE.meta} className="mb-5">
+              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+                <span className="inline-flex items-center gap-2 text-accent">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full bg-accent ${
+                      shouldReduceMotion ? "" : "animate-glowPulse"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {siteConfig.role}
+                </span>
+                <span aria-hidden="true" className="text-border-strong">
+                  /
+                </span>
+                <span>{siteConfig.location}</span>
+              </p>
+            </FadeUp>
 
+            {/* Name & Headline */}
             <h1
               id="hero-title"
-              className="font-display font-semibold leading-[1.05] tracking-tight text-ink"
+              className="font-display font-semibold leading-[1.03] tracking-tight text-ink"
             >
               <RevealLine
                 delay={STAGE.nameLine1}
-                className="text-[9vw] font-medium sm:text-4xl lg:text-5xl"
+                className="text-3xl font-medium text-ink/90 sm:text-4xl lg:text-5xl"
               >
-                Hello, I'm
+                Hello, I&rsquo;m
               </RevealLine>
 
               <RevealLine
                 delay={STAGE.nameLine2}
-                className="text-[11vw] font-bold tracking-[-0.04em] sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl"
+                className="text-[clamp(2.65rem,7.2vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.04em]"
               >
-                <span className="text-gradient">Merera Taddesa</span>
+                <span className="text-gradient">{siteConfig.name}</span>
               </RevealLine>
             </h1>
 
-            {/* Description */}
-
+            {/* Supporting Copy */}
             <FadeUp
               delay={STAGE.support}
-              className="
-                mt-8
-                max-w-md
-                text-base
-                leading-relaxed
-                text-muted
-                sm:text-lg
-              "
+              className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
             >
-              I build full-stack web apps with the MERN stack — MongoDB,
-              Express, React, and Node.js — and ship one real project at a time.
+              <p>
+                {siteConfig.department} student at {siteConfig.university}{" "}
+                building full-stack web apps with the MERN stack &mdash;
+                MongoDB, Express, React, and Node.js.
+              </p>
             </FadeUp>
 
             {/* Actions */}
-
             <FadeUp
               delay={STAGE.actions}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4"
             >
-              <HeroLink href="#projects" variant="primary" icon={ArrowRight}>
-                View the work
-              </HeroLink>
+              <Button href="#contact" variant="ink" data-cursor-hover>
+                Get in touch
+                <ArrowRight
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Button>
 
-              <HeroLink
+              <Button
                 href={siteConfig.resumeUrl}
                 variant="outline"
-                icon={Download}
                 download
+                icon={Download}
+                data-cursor-hover
               >
                 Download CV
-              </HeroLink>
+              </Button>
 
-              <HeroLink href="#contact">Get in touch</HeroLink>
+              <Button
+                href="#projects"
+                variant="ghost"
+                magnetic={false}
+                className="px-3"
+                data-cursor-hover
+              >
+                Projects
+              </Button>
             </FadeUp>
           </div>
         </div>
 
-        {/* --------------------------------
-            Desktop terminal
-        --------------------------------- */}
-
+        {/* Single Terminal Instance (shared across breakpoints) */}
         <FadeUp
           delay={STAGE.terminal}
-          className="mt-10 hidden max-w-xs lg:block"
+          className="mx-auto mt-12 w-full max-w-sm md:mx-0 md:mt-10 md:max-w-md lg:max-w-sm"
         >
           <TerminalWindow />
         </FadeUp>
       </div>
 
-      {/* --------------------------------
-          Mobile terminal
-      --------------------------------- */}
-
-      <div
-        className="
-          mx-auto
-          mt-14
-          w-full
-          max-w-content
-          px-6
-          lg:hidden
-        "
-      >
-        <TerminalWindow />
-      </div>
-
-      {/* --------------------------------
-          Desktop scroll indicator
-      --------------------------------- */}
-
+      {/* Desktop Scroll Indicator */}
       <ScrollIndicator delay={STAGE.scroll} />
 
-      {/* --------------------------------
-          Mobile scroll indicator
-      --------------------------------- */}
-
+      {/* Mobile Scroll Indicator */}
       <motion.a
         href="#about"
         data-cursor-hover
         aria-label="Scroll to About section"
-        initial={{ opacity: 0 }}
+        initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.6,
-          delay: STAGE.scroll,
-        }}
-        className="
-          mx-auto
-          mt-10
-          flex
-          items-center
-          gap-2
-          font-mono
-          text-xs
-          text-muted
-          transition-colors
-          hover:text-ink
-          sm:hidden
-        "
+        transition={{ duration: 0.6, delay: STAGE.scroll }}
+        className="mx-auto mt-10 flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent lg:hidden"
       >
         <span>Scroll</span>
-
         <ArrowDown size={13} aria-hidden="true" className="animate-bounce" />
       </motion.a>
     </section>

@@ -10,9 +10,9 @@
   --surface: 15 17 24;
   --surface-2: 19 22 30;
   --border: 27 30 40;
-  --border-strong: 40 44 58;
-  --text: 237 238 242;
-  --text-muted: 143 148 163;
+  --border-strong: 44 49 64;
+  --text: 240 241 245;
+  --text-muted: 152 158 175;
 
   /* Two accents only: teal (primary / interactive) and violet (secondary /
      gradient partner). Amber is reserved for tiny "system" details. */
@@ -29,10 +29,10 @@
   --bg-elevated: 255 255 255;
   --surface: 255 255 255;
   --surface-2: 247 248 250;
-  --border: 226 229 235;
-  --border-strong: 205 209 219;
+  --border: 222 226 234;
+  --border-strong: 196 202 214;
   --text: 15 17 23;
-  --text-muted: 91 100 120;
+  --text-muted: 78 86 104;
 
   --accent: 13 148 136;
   --accent-dim: 15 118 110;
@@ -69,7 +69,9 @@ body {
   color: rgb(var(--text));
   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
@@ -108,15 +110,20 @@ html.custom-cursor * {
 
 .section-eyebrow {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: rgb(var(--accent));
 }
 
 .glass {
-  background: rgb(var(--surface) / 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(var(--surface) / 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:root.light .glass {
+  background: rgb(var(--surface) / 0.82);
 }
 
 /* Gradient text for highlighted keywords — used sparingly (one or two

@@ -3,8 +3,6 @@ import Hero from "../components/Hero/Hero.jsx";
 import About from "../components/About/About.jsx";
 import Skills from "../components/Skills/Skills.jsx";
 import Projects from "../components/Projects/Projects.jsx";
-import Journey from "../components/Journey/Journey.jsx";
-import Education from "../components/Education/Education.jsx";
 import Contact from "../components/Contact/Contact.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import CustomCursor from "../components/ui/CustomCursor.jsx";
@@ -14,7 +12,7 @@ function Home() {
     <>
       <a
         href="#home"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-bg font-mono text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-bg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-bg"
       >
         Skip to content
       </a>
@@ -28,8 +26,6 @@ function Home() {
         <About />
         <Skills />
         <Projects />
-        <Journey />
-        <Education />
         <Contact />
       </main>
 

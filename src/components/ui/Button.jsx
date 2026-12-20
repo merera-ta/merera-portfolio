@@ -4,9 +4,11 @@ import { cn } from '../../utils/cn.js'
 
 const VARIANTS = {
   primary:
-    'bg-accent text-bg hover:bg-accent-dim shadow-[0_0_0_1px_rgb(var(--accent)/0.4)]',
+    'bg-accent text-bg hover:bg-accent-dim shadow-[0_0_0_1px_rgb(var(--accent)/0.35)] hover:shadow-lg hover:shadow-accent/20',
+  ink:
+    'bg-ink text-bg hover:bg-accent hover:shadow-lg hover:shadow-accent/20',
   outline:
-    'bg-transparent text-ink border border-border hover:border-accent hover:text-accent',
+    'bg-transparent text-ink border border-border-strong hover:border-accent hover:text-accent',
   ghost: 'bg-transparent text-muted hover:text-ink',
 }
 
@@ -51,10 +53,11 @@ const Button = forwardRef(function Button(
   }
 
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold font-mono',
-    'transition-colors duration-200 ease-out',
-    'focus-visible:outline-2 focus-visible:outline-accent',
-    VARIANTS[variant],
+    'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold font-mono',
+    'transition-all duration-200 ease-out active:scale-[0.98]',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+    'disabled:opacity-60 disabled:cursor-not-allowed',
+    VARIANTS[variant] ?? VARIANTS.primary,
     className
   )
 

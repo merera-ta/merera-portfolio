@@ -11,18 +11,20 @@ import { siteConfig } from "../../data/siteConfig.js";
 
 // Floating glass chip that hovers near the edge of the portrait, labelling
 // one layer of the stack. Purely decorative metadata, not a fake stat.
-function FloatingBadge({ icon: Icon, label, className, delay = 0 }) {
+function FloatingBadge({ icon: Icon, label, className, delay = 0, reduceMotion = false }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.85, y: 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{
-        duration: 0.5,
-        delay: 0.6 + delay,
+        duration: 0.55,
+        delay: 0.55 + delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`glass absolute flex items-center gap-2 rounded-xl border border-border px-3 py-2 shadow-lg shadow-black/20 animate-float ${className}`}
-      style={{ animationDelay: `${delay}s` }}
+      className={`glass absolute flex items-center gap-2 rounded-xl border border-border-strong/70 px-3 py-2 shadow-lg shadow-black/20 ${
+        reduceMotion ? "" : "animate-float"
+      } ${className}`}
+      style={reduceMotion ? undefined : { animationDelay: `${delay}s` }}
     >
       <Icon
         size={14}
@@ -114,20 +116,23 @@ function PhotoFrame({ revealDelay = 0 }) {
       <FloatingBadge
         icon={Code2}
         label="React"
-        className="left-0 top-[12%]"
-        delay={revealDelay + 0.5}
+        className="left-1 top-[10%] sm:left-0"
+        delay={revealDelay + 0.35}
+        reduceMotion={shouldReduceMotion}
       />
       <FloatingBadge
         icon={Server}
         label="Node.js"
-        className="-right-2 top-1/2 -translate-y-1/2"
-        delay={revealDelay + 1}
+        className="right-1 top-1/2 -translate-y-1/2 sm:-right-2"
+        delay={revealDelay + 0.7}
+        reduceMotion={shouldReduceMotion}
       />
       <FloatingBadge
         icon={Database}
         label="MongoDB"
-        className="bottom-[10%] left-[2%]"
-        delay={revealDelay + 1.5}
+        className="bottom-[10%] left-1 sm:left-[2%]"
+        delay={revealDelay + 1.05}
+        reduceMotion={shouldReduceMotion}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { CheckCircle2, Mail, Send, AlertCircle } from "lucide-react";
+import { Check, CheckCircle2, Copy, Mail, Send, AlertCircle } from "lucide-react";
 import GlassCard from "../ui/GlassCard.jsx";
 import Button from "../ui/Button.jsx";
 import SocialLink from "../ui/SocialLink.jsx";
@@ -53,7 +53,7 @@ function Field({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
         className={cn(
-          "w-full rounded-lg bg-elevated border px-4 py-3 text-sm text-ink placeholder:text-muted/60",
+          "w-full rounded-xl bg-elevated border px-4 py-3 text-sm text-ink placeholder:text-muted/60",
           "transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent/50",
           error ? "border-danger" : "border-border focus:border-accent",
         )}
@@ -76,12 +76,24 @@ function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | success
   const [submitError, setSubmitError] = useState("");
+  const [copied, setCopied] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable — leave link usable directly
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (submitError) setSubmitError("");
   };
 
   const handleSubmit = async (e) => {
@@ -92,11 +104,19 @@ function Contact() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    const apiUrl = import.meta.env.VITE_API_URL?.trim();
+    if (!apiUrl) {
+      setSubmitError(
+        `The contact API is not configured yet. Please email me directly at ${siteConfig.email}.`,
+      );
+      return;
+    }
+
     setStatus("sending");
     setSubmitError("");
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
+      const res = await fetch(`${apiUrl.replace(/\/$/, "")}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
@@ -122,22 +142,27 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 md:py-40 scroll-mt-28">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="py-24 md:py-36 scroll-mt-28"
+    >
       <div className="max-w-wide mx-auto px-6">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16 md:mb-24"
+          className="mb-14 md:mb-20"
         >
           <div className="flex items-center gap-3 mb-6">
-            <span className="font-mono text-xs text-muted/70">05</span>
-            <span className="section-eyebrow uppercase tracking-[0.18em]">
-              // contact
-            </span>
+            <span className="font-mono text-xs text-muted/80">04</span>
+            <span className="section-eyebrow">{"// contact"}</span>
           </div>
-          <h2 className="font-display font-semibold tracking-tight text-ink leading-[0.95] text-5xl sm:text-6xl lg:text-7xl">
+          <h2
+            id="contact-heading"
+            className="font-display font-semibold tracking-tight text-ink leading-[0.96] text-4xl sm:text-6xl lg:text-7xl"
+          >
             Let&rsquo;s build
             <br />
             something <span className="text-gradient">useful</span>.
@@ -149,26 +174,46 @@ function Contact() {
 
         <div className="grid md:grid-cols-5 gap-8">
           <AnimatedSection className="md:col-span-2 flex flex-col gap-6">
-            <GlassCard className="p-6">
+            <GlassCard glow className="p-6">
               <p className="font-mono text-xs text-muted mb-4">
-                // reach me directly
+                {"// reach me directly"}
               </p>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="flex items-center gap-3 text-ink hover:text-accent transition-colors duration-200"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                  <Mail size={17} aria-hidden="true" />
-                </span>
-                <span className="text-sm font-medium break-all">
-                  {siteConfig.email}
-                </span>
-              </a>
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-center gap-3 text-ink hover:text-accent transition-colors duration-200 min-w-0"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                    <Mail size={17} aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-medium break-all">
+                    {siteConfig.email}
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={copied ? "Email copied" : "Copy email address"}
+                  data-cursor-hover
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted hover:text-accent hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  {copied ? (
+                    <Check size={15} className="text-success" aria-hidden="true" />
+                  ) : (
+                    <Copy size={15} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {copied && (
+                <p className="mt-2 font-mono text-[11px] text-success">
+                  Copied to clipboard
+                </p>
+              )}
             </GlassCard>
 
-            <GlassCard className="p-6">
+            <GlassCard glow className="p-6">
               <p className="font-mono text-xs text-muted mb-4">
-                // find me elsewhere
+                {"// find me elsewhere"}
               </p>
               <div className="flex flex-wrap gap-3">
                 {socialLinks

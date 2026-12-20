@@ -37,8 +37,8 @@ function DashboardVisual() {
             {[40, 65, 35, 80, 55, 90, 60].map((h, i) => (
               <div
                 key={i}
-                className="flex-1 rounded-t-sm bg-gradient-to-t from-accent/70 to-violet/60"
-                style={{ height: `${h}%` }}
+                className="flex-1 rounded-t-sm bg-gradient-to-t from-accent/70 to-violet/60 origin-bottom transition-transform duration-500 group-hover:scale-y-105"
+                style={{ height: `${h}%`, transitionDelay: `${i * 30}ms` }}
               />
             ))}
           </div>
@@ -54,7 +54,11 @@ function EcommerceVisual() {
       <Chrome />
       <div className="flex-1 grid grid-cols-3 gap-3 p-4">
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="rounded-lg bg-elevated border border-border/70 overflow-hidden flex flex-col">
+          <div
+            key={i}
+            className="rounded-lg bg-elevated border border-border/70 overflow-hidden flex flex-col transition-transform duration-300 group-hover:-translate-y-0.5"
+            style={{ transitionDelay: `${i * 25}ms` }}
+          >
             <div
               className="h-14 w-full"
               style={{

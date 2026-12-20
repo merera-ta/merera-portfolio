@@ -61,14 +61,14 @@ function TerminalWindow() {
       : lineIndex
 
   return (
-    <div className="glass rounded-2xl border border-border-strong shadow-2xl shadow-black/50 overflow-hidden w-full">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
-        <span className="h-3 w-3 rounded-full bg-danger/70" />
-        <span className="h-3 w-3 rounded-full bg-amber/70" />
-        <span className="h-3 w-3 rounded-full bg-success/70" />
-        <span className="ml-3 font-mono text-xs text-muted">merera@dev-machine</span>
+    <div className="glass rounded-2xl border border-border-strong/80 hover:border-accent/40 transition-colors duration-300 shadow-2xl shadow-black/30 overflow-hidden w-full">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-elevated/40">
+        <span className="h-2.5 w-2.5 rounded-full bg-danger/75" />
+        <span className="h-2.5 w-2.5 rounded-full bg-amber/75" />
+        <span className="h-2.5 w-2.5 rounded-full bg-success/75" />
+        <span className="ml-2 font-mono text-[11px] text-muted">merera@dev-machine</span>
       </div>
-      <div className="p-5 font-mono text-sm leading-relaxed min-h-[210px]">
+      <div className="p-4 sm:p-5 font-mono text-[13px] leading-relaxed min-h-[188px]">
         {LINES.slice(0, completedCount).map((line, i) => (
           <div key={i} className="mb-3">
             <p className="text-ink">
