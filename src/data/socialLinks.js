@@ -6,7 +6,7 @@ export const socialLinks = [
   {
     id: "github",
     label: "GitHub",
-    href: "https://github.com/merera-t",
+    href: "https://github.com/merera-ta",
     icon: Github,
   },
   {
